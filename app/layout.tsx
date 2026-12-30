@@ -20,7 +20,9 @@ export const metadata: Metadata = {
   title: "Jason Li — Software Engineer",
   description:
     "Jason (Haotian) Li — software engineer based in Vancouver, BC. Open source, work, and a blog of things learned along the way.",
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg`,
+  },
 };
 
 export default function RootLayout({

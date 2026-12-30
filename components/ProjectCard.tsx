@@ -6,7 +6,11 @@ export default function ProjectCard({ project }: { project: Project }) {
       {project.art && (
         <div className="card-art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={project.art} alt="" loading="lazy" />
+          <img
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${project.art}`}
+            alt=""
+            loading="lazy"
+          />
         </div>
       )}
       <p className="card-date">{project.date}</p>
