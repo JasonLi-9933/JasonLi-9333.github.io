@@ -12,10 +12,10 @@ export default function WorkPage() {
   return (
     <>
       <div className="page-header">
-        <p className="kicker" lang="ja">
+        <h1>Work</h1>
+        <p className="page-kana" lang="ja" aria-hidden="true">
           仕事
         </p>
-        <h1>Work</h1>
         <p className="lead">
           Projects I&apos;ve participated in professionally — what I built,
           and the impact it had.
@@ -23,7 +23,7 @@ export default function WorkPage() {
       </div>
 
       <section className="section">
-        <SectionHeading kana="実績">Projects</SectionHeading>
+        <SectionHeading kana="実績">Shipped</SectionHeading>
         <div className="cards">
           {workProjects.map((project) => (
             <ProjectCard project={project} key={project.title} />

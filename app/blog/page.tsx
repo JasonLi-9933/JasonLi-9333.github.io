@@ -12,10 +12,10 @@ export default function BlogPage() {
   return (
     <>
       <div className="page-header">
-        <p className="kicker" lang="ja">
+        <h1>Blog</h1>
+        <p className="page-kana" lang="ja" aria-hidden="true">
           ブログ
         </p>
-        <h1>Blog</h1>
         <p className="lead">A record of the stuff I&apos;ve learned.</p>
       </div>
 

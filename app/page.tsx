@@ -1,37 +1,51 @@
 import Link from "next/link";
 import Avatar from "@/components/Avatar";
 import SectionHeading from "@/components/SectionHeading";
-
-const tiles = [
-  {
-    href: "/projects/",
-    kana: "オープンソース",
-    title: "Projects",
-    text: "Open-source projects and the skills behind them.",
-  },
-  {
-    href: "/work/",
-    kana: "仕事",
-    title: "Work",
-    text: "Projects I've shipped professionally.",
-  },
-  {
-    href: "/blog/",
-    kana: "ブログ",
-    title: "Blog",
-    text: "Notes on things I learn along the way.",
-  },
-];
+import { SectionDivider, SunLines } from "@/components/Horizon";
+import { openSourceProjects, workProjects } from "@/data/projects";
+import { getAllPosts, formatDate } from "@/lib/posts";
 
 export default function Home() {
+  const posts = getAllPosts();
+  const latestPost = posts[0];
+
+  const tiles = [
+    {
+      href: "/projects/",
+      kana: "オープンソース",
+      title: "Projects",
+      meta: `${openSourceProjects.length} open-source projects`,
+      text: "Things I've built in the open, and the tools behind them.",
+    },
+    {
+      href: "/work/",
+      kana: "仕事",
+      title: "Work",
+      meta: `${workProjects.length} shipped at work`,
+      text: "What I've built professionally, and the impact it had.",
+    },
+    {
+      href: "/blog/",
+      kana: "ブログ",
+      title: "Blog",
+      meta: latestPost ? `Latest: ${formatDate(latestPost.date)}` : "No posts yet",
+      text: latestPost
+        ? `“${latestPost.title}”`
+        : "Notes on things I learn along the way.",
+    },
+  ];
+
   return (
     <>
       <section className="hero">
-        <div className="hero-avatar">
+        <div className="hero-scene">
           <Avatar size={280} />
+          <SunLines />
         </div>
-        <p className="kicker">Software Engineer · Vancouver, BC</p>
         <h1>Jason&nbsp;Li</h1>
+        <p className="hero-role">
+          Software Engineer · <span className="nowrap">Vancouver, BC</span>
+        </p>
         <p className="kana" lang="ja">
           ジェイソン・リー
         </p>
@@ -40,7 +54,7 @@ export default function Home() {
         </p>
         <div className="hero-links">
           <Link className="btn" href="/projects/">
-            See my work
+            See my projects
           </Link>
           <a className="btn ghost" href="#contact">
             Say hello
@@ -48,21 +62,28 @@ export default function Home() {
         </div>
       </section>
 
+      <SectionDivider />
+
       <section className="section">
         <SectionHeading kana="案内">Explore</SectionHeading>
         <div className="tiles">
           {tiles.map((tile) => (
             <Link className="tile" href={tile.href} key={tile.href}>
-              <span className="tile-kana" lang="ja" aria-hidden="true">
-                {tile.kana}
-              </span>
-              <h3>{tile.title}</h3>
+              <h3>
+                {tile.title}
+                <span className="tile-kana" lang="ja" aria-hidden="true">
+                  {tile.kana}
+                </span>
+              </h3>
+              <p className="tile-meta">{tile.meta}</p>
               <p>{tile.text}</p>
               <span className="tile-go">Take a look →</span>
             </Link>
           ))}
         </div>
       </section>
+
+      <SectionDivider />
 
       <section id="about" className="section">
         <SectionHeading kana="自己紹介">About</SectionHeading>
@@ -77,6 +98,8 @@ export default function Home() {
           listening to, and where I&apos;m headed.
         </p>
       </section>
+
+      <SectionDivider />
 
       <section id="contact" className="section">
         <SectionHeading kana="連絡先">Contact</SectionHeading>
