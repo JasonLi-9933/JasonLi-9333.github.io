@@ -12,10 +12,10 @@ export default function ProjectsPage() {
   return (
     <>
       <div className="page-header">
-        <p className="kicker" lang="ja">
+        <h1>Projects</h1>
+        <p className="page-kana" lang="ja" aria-hidden="true">
           オープンソース
         </p>
-        <h1>Projects</h1>
         <p className="lead">
           Open-source work I&apos;ve built or contributed to, and the tools I
           reach for.

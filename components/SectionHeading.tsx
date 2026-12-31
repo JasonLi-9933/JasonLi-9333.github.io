@@ -7,10 +7,10 @@ export default function SectionHeading({
 }) {
   return (
     <h2>
+      {children}
       <span className="section-kana" lang="ja" aria-hidden="true">
         {kana}
       </span>
-      {children}
     </h2>
   );
 }

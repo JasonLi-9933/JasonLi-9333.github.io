@@ -8,6 +8,8 @@ export type Project = {
   title: string;
   description: string;
   tags?: string[];
+  /** Your role on the project (work projects); rendered as a peach pill. */
+  role?: string;
   link?: { label: string; href: string };
   /** Optional illustration shown at the top of the card.
    *  Put SVGs in public/art/ and reference them as "/art/<name>.svg". */
@@ -57,7 +59,7 @@ export const workProjects: Project[] = [
     title: "Work Project One",
     description:
       "Placeholder — a project you led or contributed to at work: the problem, your role, and the impact.",
-    tags: ["Role: placeholder"],
+    role: "Role placeholder",
     art: "/art/sunrise.svg",
   },
   {
@@ -65,6 +67,6 @@ export const workProjects: Project[] = [
     title: "Work Project Two",
     description:
       "Placeholder — keep descriptions impact-focused: what shipped, what it improved, for whom.",
-    tags: ["Role: placeholder"],
+    role: "Role placeholder",
   },
 ];
